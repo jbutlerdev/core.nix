@@ -19,7 +19,7 @@
     viAlias = true;
     vimAlias = true;
     vimdiffAlias = true; # This enables nvimdiff command
-    withRuby = true; # Needed for Ruby LSP and debugging
+    withRuby = false; # Disabled: Ruby provided by shadowenv for each project
     withNodeJs = true; # Needed for various plugins
     withPython3 = true; # Needed for some plugins
 
@@ -31,7 +31,7 @@
       # marksman # Markdown LSP - disabled: pulls in .NET runtime → Swift build chain
       typescript-language-server
       nodePackages.vscode-langservers-extracted # HTML/CSS/JSON LSP
-      rubyPackages.solargraph # Alternative Ruby LSP
+      # rubyPackages.solargraph # Disabled: Use shadowenv ruby-lsp instead
 
       # Formatters and linters
       stylua
@@ -48,10 +48,9 @@
       lazygit
 
       # Ruby development
-      ruby
-      # rubyPackages.rdbg # Ruby debugger - not available in nixpkgs yet
-      # TODO: rdbg is the new Ruby 3.1+ debugger, needs to be packaged for nix
-      rubyPackages.byebug # Alternative Ruby debugger
+      # Note: Ruby and related tools are managed by shadowenv per-project
+      # Don't include Nix Ruby packages as they pollute PATH and conflict
+      # with project-specific Ruby versions
 
       # Build tools for telescope-fzf-native
       gcc
