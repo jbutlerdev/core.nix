@@ -3,7 +3,10 @@ auto-update = off
 
 # Font settings
 font-size = 14
-font-family = MonaspiceXe Nerd Font
+font-family = FiraCode Nerd Font
+
+# Colors
+foreground = 00ff00
 
 # Window settings
 background = 000000
