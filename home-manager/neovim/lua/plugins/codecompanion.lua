@@ -91,8 +91,9 @@ return {
 				},
 				-- Inline is HTTP-only (`adapter.type ~= "http"` bails). Pin it to the
 				-- built-in openai adapter -- on this machine OPENAI_API_KEY /
-				-- OPENAI_API_BASE are provisioned from the LLM Gateway by ccvim.lua --
-				-- so an ACP chat default can never leak into inline.
+				-- OPENAI_API_BASE are expected from the environment (LLM Gateway
+				-- creds in dev shells) -- so an ACP chat default can never leak
+				-- into inline.
 				inline = { adapter = "openai" },
 			},
 		})

@@ -112,8 +112,8 @@ grep -c 'agent_settled' "$(pnpm root -g)/pi-acp/dist/index.js"              # 2
   buffer.
 - **Inline** stays HTTP: `interactions.inline` is pinned to the built-in
   `openai` adapter (on this machine `OPENAI_API_KEY`/`OPENAI_API_BASE` are
-  provisioned from the LLM Gateway by `ccvim.lua`), so an ACP chat default
-  can never leak into inline.
+  expected from the environment — LLM Gateway creds in dev shells), so an
+  ACP chat default can never leak into inline.
 - **Bridge override**: set `CC_PI_ACP_CMD` (absolute path or command on
   PATH) to use a different bridge command. The adapter honors it.
 
