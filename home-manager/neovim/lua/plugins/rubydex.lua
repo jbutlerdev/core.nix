@@ -16,6 +16,11 @@
 -- Plus: :RubydexSearch <name>, :RubydexFile, :RubydexStats.
 return {
 	{
+		-- lua/rubydex/init.lua is on the runtimepath already (the whole lua/
+		-- tree is linked by xdg.configFile); lazy just needs a valid spec whose
+		-- config triggers setup. Point dir at the module dir so lazy treats it
+		-- as a local plugin, and suppress the auto main-require with an explicit
+		-- config function (get_main would otherwise pick `init` and require it).
 		dir = vim.fn.stdpath("config") .. "/lua/rubydex",
 		name = "rubydex",
 		lazy = true,
