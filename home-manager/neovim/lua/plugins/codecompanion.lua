@@ -17,6 +17,20 @@ return {
 			end
 		end
 
+		-- Inline uses the HTTP `openai` adapter, which needs OPENAI_API_KEY /
+		-- OPENAI_API_BASE in the environment. When they are absent (nvim
+		-- launched outside a dev shell), provision them from the Shopify LLM
+		-- Gateway so inline works in any nvim regardless of shell startup
+		-- order. (This provisioning previously lived in ccvim.lua, removed
+		-- 2026-08-07.)
+		if vim.env.OPENAI_API_KEY == nil or vim.env.OPENAI_API_KEY == "" then
+			local key = vim.fn.system("devx llm-gateway print-token --key"):gsub("%s+", "")
+			if key ~= "" then
+				vim.env.OPENAI_API_KEY = key
+				vim.env.OPENAI_API_BASE = "https://proxy.shopify.ai/v1"
+			end
+		end
+
 		-- Chat adapter: CC_DEFAULT_ADAPTER wins when set (the machine flake sets
 		-- it to "pi" only inside TermSage nvim panes). Unset -> codecompanion's
 		-- built-in HTTP default, so this file is safe on machines without pi.
